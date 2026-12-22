@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>بابل ماركت | سوق النخبة متعدد التجار</title>
+  <meta name="theme-color" content="#0b0c10" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #0b0c10; --bg-card: #14161f; --bg-elevated: #1c202d;
+      --gold: #d4af37; --gold-soft: rgba(212, 175, 55, 0.16);
+      --text: #f3f4f6; --muted: #9ca3af; --border: rgba(212, 175, 55, 0.25);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Cairo', sans-serif; background: var(--bg-dark); color: var(--text); min-height: 100vh; }
+    .topbar { position: sticky; top: 0; z-index: 40; background: rgba(11,12,16,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-badge { width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg, var(--gold), #8a6914); color: #0b0c10; display: grid; place-items: center; font-weight: 800; font-size: 18px; }
+    .brand h1 { margin: 0; font-size: 17px; color: var(--gold); }
+    .brand small { color: var(--muted); font-size: 12px; }
+    .nav-pills { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn { border: 1px solid var(--border); background: var(--bg-elevated); color: var(--text); padding: 8px 13px; border-radius: 10px; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), #b8901e); color: #0b0c10; border: none; }
+    .btn-danger { background: rgba(220,38,38,0.16); border-color: rgba(220,38,38,0.45); color: #fca5a5; }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 20px 16px 64px; }
+    .hero { background: linear-gradient(135deg, rgba(212,175,55,0.12), rgba(29,111,165,0.16)); border: 1px solid var(--border); border-radius: 18px; padding: 20px; margin-bottom: 18px; display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; align-items: center; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .prod-img { width: 100%; height: 165px; object-fit: cover; border-radius: 12px; background: var(--bg-elevated); }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .stat { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+    .stat .val { font-size: 22px; font-weight: 800; color: var(--gold); }
+    .stat .lbl { color: var(--muted); font-size: 12px; }
+    input, select { width: 100%; background: var(--bg-elevated); border: 1px solid rgba(255,255,255,0.12); color: var(--text); border-radius: 10px; padding: 10px 12px; font-family: inherit; font-size: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid rgba(255,255,255,0.08); text-align: right; }
+    th { color: var(--gold); }
+    .badge { padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; display: inline-block; }
+    .b-done { background: rgba(22,163,74,0.2); color: #86efac; }
+    .b-pending { background: rgba(217,119,6,0.2); color: #fcd34d; }
+    .b-cancel { background: rgba(220,38,38,0.2); color: #fca5a5; }
+    .drawer { position: fixed; top: 0; left: 0; width: min(410px, 100vw); height: 100vh; background: var(--bg-card); border-right: 1px solid var(--border); z-index: 60; padding: 18px; overflow-y: auto; display: none; }
+    .drawer.open { display: block; }
+    .install-banner { background: var(--gold-soft); border: 1px solid var(--gold); border-radius: 14px; padding: 12px 14px; margin-bottom: 16px; display: none; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .link-box { background: var(--bg-elevated); border: 1px dashed var(--gold); border-radius: 10px; padding: 8px 10px; font-size: 12px; word-break: break-all; color: #fde68a; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">ب</div>
+      <div><h1>بابل ماركت</h1><small>سوق متعدد التجار • تتبع ذكي للطلبات</small></div>
+    </div>
+    <nav class="nav-pills">
+      <button class="btn" onclick="navigate('#/shop')">العميل</button>
+      <button class="btn" onclick="navigate('#/vendor')">التاجر</button>
+      <button class="btn" onclick="navigate('#/admin')">المالك</button>
+      <button class="btn btn-gold" onclick="toggleCart(true)">السلة (<span id="cartCount">0</span>)</button>
+      <button class="btn btn-sm hidden" id="logoutBtn" onclick="logout()">خروج</button>
+    </nav>
+  </header>
+  <main class="container">
+    <div class="install-banner" id="installBanner">
+      <div><strong>تثبيت بابل ماركت على الشاشة الرئيسية</strong></div>
+      <button class="btn btn-gold btn-sm" id="installBtn">تثبيت الآن</button>
+    </div>
+    <section id="shopView">
+      <div class="hero">
+        <div><h2 style="margin:0 0 6px;color:var(--gold)">تسوّق من أفضل المحلات والتجار</h2></div>
+        <div class="row" style="min-width:260px;flex:1;max-width:460px">
+          <input id="searchInput" placeholder="ابحث عن منتج أو متجر..." oninput="renderShop()" />
+          <select id="catFilter" onchange="renderShop()">
+            <option value="all">كل التصنيفات</option><option value="إلكترونيات">إلكترونيات</option>
+            <option value="كهربائيات">كهربائيات</option><option value="منزلية">منزلية</option><option value="أخرى">أخرى</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid" id="shopGrid"></div>
+    </section>
+    <section id="authView" class="hidden" style="max-width:460px;margin:24px auto">
+      <div class="card">
+        <h2 style="margin:0;color:var(--gold)" id="authTitle">تسجيل الدخول</h2>
+        <input id="authEmail" type="email" placeholder="البريد الإلكتروني" />
+        <input id="authPass" type="password" placeholder="كلمة المرور" />
+        <input id="authStoreName" class="hidden" placeholder="اسم المحل / المتجر" />
+        <div class="row">
+          <button class="btn btn-gold" style="flex:1" onclick="submitAuth()">دخول</button>
+          <button class="btn" id="toggleRegisterBtn" onclick="toggleRegister()">حساب تاجر جديد</button>
+        </div>
+        <div class="row" style="border-top:1px solid rgba(255,255,255,0.08);padding-top:10px">
+          <button class="btn btn-sm" onclick="quickDemo('admin')">دخول تجريبي: مالك</button>
+          <button class="btn btn-sm" onclick="quickDemo('vendor')">دخول تجريبي: تاجر</button>
+        </div>
+      </div>
+    </section>
+    <section id="vendorView" class="hidden">
+      <div class="hero"><h2 style="margin:0;color:var(--gold)">لوحة التاجر — <span id="vendorNameLabel"></span></h2></div>
+      <div class="card" style="margin-bottom:18px">
+        <h3 style="margin:0;color:var(--gold)">إضافة / تعديل منتج</h3>
+        <input type="hidden" id="editProdId" />
+        <div class="grid">
+          <input id="prodTitle" placeholder="اسم المنتج" />
+          <input id="prodPrice" type="number" placeholder="السعر (د.ع)" />
+          <select id="prodCat"><option value="إلكترونيات">إلكترونيات</option><option value="كهربائيات">كهربائيات</option><option value="منزلية">منزلية</option><option value="أخرى">أخرى</option></select>
+          <input id="prodPhotoFile" type="file" accept="image/*" onchange="handlePhotoUpload(event)" />
+        </div>
+        <input id="prodPhotoUrl" placeholder="رابط صورة مباشر أو يُملأ تلقائياً" />
+        <div class="row"><button class="btn btn-gold" onclick="saveProduct()">حفظ المنتج</button><button class="btn" onclick="resetProductForm()">تفريغ</button></div>
+      </div>
+      <div class="card" style="margin-bottom:18px"><h3 style="margin:0;color:var(--gold)">منتجاتي</h3><table><thead><tr><th>المنتج</th><th>التصنيف</th><th>السعر السريع</th><th>إجراءات</th></tr></thead><tbody id="vendorProductsBody"></tbody></table></div>
+      <div class="card"><h3 style="margin:0;color:var(--gold)">الطلبات الواردة</h3><table><thead><tr><th>العميل</th><th>الهاتف</th><th>المحافظة</th><th>المجموع</th><th>الحالة</th><th>تحديث</th></tr></thead><tbody id="vendorOrdersBody"></tbody></table></div>
+    </section>
+    <section id="adminView" class="hidden">
+      <div class="hero"><h2 style="margin:0;color:var(--gold)">لوحة المالك (Super Admin)</h2></div>
+      <div class="stats" id="adminStats"></div>
+      <div class="card" style="margin-bottom:18px">
+        <h3 style="margin:0;color:var(--gold)">روابط المشاركة</h3>
+        <div class="grid">
+          <div><small>العميل</small><div class="link-box" id="linkShop"></div><button class="btn btn-sm" onclick="copyText('linkShop')">نسخ</button></div>
+          <div><small>التاجر</small><div class="link-box" id="linkVendor"></div><button class="btn btn-sm" onclick="copyText('linkVendor')">نسخ</button></div>
+          <div><small>المالك</small><div class="link-box" id="linkAdmin"></div><button class="btn btn-sm" onclick="copyText('linkAdmin')">نسخ</button></div>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:18px"><h3 style="margin:0;color:var(--gold)">أداء التجار</h3><table><thead><tr><th>المتجر</th><th>البريد</th><th>المكتملة</th><th>المعلقة</th><th>النسبة</th><th>الحالة</th></tr></thead><tbody id="adminVendorsBody"></tbody></table></div>
+      <div class="card"><h3 style="margin:0;color:var(--gold)">الطلبات والسلات المتروكة</h3><table><thead><tr><th>النوع</th><th>العميل</th><th>الهاتف</th><th>المتجر</th><th>المبلغ</th><th>الحالة</th></tr></thead><tbody id="adminOrdersBody"></tbody></table></div>
+    </section>
+  </main>
+  <aside class="drawer" id="cartDrawer">
+    <div class="row" style="justify-content:space-between;margin-bottom:12px"><h3 style="margin:0;color:var(--gold)">السلة</h3><button class="btn btn-sm" onclick="toggleCart(false)">إغلاق</button></div>
+    <div id="cartItems"></div>
+    <div class="row" style="justify-content:space-between;font-weight:800;margin:12px 0"><span>الإجمالي:</span><span style="color:var(--gold)" id="cartTotal">0 د.ع</span></div>
+    <div class="card" style="gap:8px">
+      <input id="custName" placeholder="اسم العميل" oninput="syncAbandonedCart()" />
+      <input id="custPhone" placeholder="رقم الهاتف" oninput="syncAbandonedCart()" />
+      <select id="custGov" onchange="syncAbandonedCart()"><option value="النجف">النجف</option><option value="كربلاء">كربلاء</option><option value="بغداد">بغداد</option><option value="بابل">بابل</option><option value="الديوانية">الديوانية</option><option value="أربيل">أربيل</option></select>
+      <button class="btn btn-gold" onclick="checkoutOrder()">إتمام الطلب</button>
+    </div>
+  </aside>
+  <script>
+    const STORAGE_KEY = 'babel_market_v1', SESSION_KEY = 'babel_market_session_v1';
+    const seedState = () => ({
+      users: [
+        { id: 'u_admin', email: 'admin@babel.iq', pass: 'admin123', role: 'admin', storeName: 'إدارة بابل ماركت', active: true },
+        { id: 'u_vendor1', email: 'vendor@babel.iq', pass: '123456', role: 'vendor', storeName: 'كهربائيات الفرات', active: true }
+      ],
+      products: [{ id: 'p1', vendorId: 'u_vendor1', vendorName: 'كهربائيات الفرات', title: 'منظم فولتية ذكي 10KVA', price: 185000, category: 'كهربائيات', photo: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=600&q=70' }],
+      orders: [{ id: 'o1', customerName: 'علي حسن', phone: '07801112233', governorate: 'النجف', vendorId: 'u_vendor1', vendorName: 'كهربائيات الفرات', total: 185000, status: 'مكتمل', createdAt: Date.now() }],
+      cart: [], abandonedCart: null
+    });
+    let state = loadState(), session = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'), registerMode = false, deferredPrompt = null;
+    function loadState() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || seedState(); } catch { return seedState(); } }
+    function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+    const fmtIQD = n => Number(n || 0).toLocaleString('ar-IQ') + ' د.ع';
+    const navigate = h => { window.location.hash = h; renderRoute(); };
+    const getRoute = () => (window.location.hash || '#/shop').startsWith('#/vendor') ? 'vendor' : (window.location.hash || '').startsWith('#/admin') ? 'admin' : 'shop';
+    function renderRoute() {
+      const r = getRoute();
+      ['shopView','authView','vendorView','adminView'].forEach(id => document.getElementById(id).classList.add('hidden'));
+      document.getElementById('logoutBtn').classList.toggle('hidden', !session);
+      if (r === 'shop') { document.getElementById('shopView').classList.remove('hidden'); renderShop(); }
+      else if (r === 'vendor') { if (!session || (session.role !== 'vendor' && session.role !== 'admin')) { document.getElementById('authView').classList.remove('hidden'); return; } document.getElementById('vendorView').classList.remove('hidden'); renderVendor(); }
+      else { if (!session || session.role !== 'admin') { document.getElementById('authView').classList.remove('hidden'); return; } document.getElementById('adminView').classList.remove('hidden'); renderAdmin(); }
+      renderCart();
+    }
+    function toggleRegister() { registerMode = !registerMode; document.getElementById('authStoreName').classList.toggle('hidden', !registerMode); }
+    function quickDemo(role) { document.getElementById('authEmail').value = role === 'admin' ? 'admin@babel.iq' : 'vendor@babel.iq'; document.getElementById('authPass').value = role === 'admin' ? 'admin123' : '123456'; registerMode = false; submitAuth(); }
+    function submitAuth() {
+      const email = document.getElementById('authEmail').value.trim().toLowerCase(), pass = document.getElementById('authPass').value;
+      if (registerMode) {
+        const storeName = document.getElementById('authStoreName').value.trim() || 'متجر جديد';
+        const u = { id: 'u_' + Date.now(), email, pass, role: 'vendor', storeName, active: true };
+        state.users.push(u); saveState(); session = u; localStorage.setItem(SESSION_KEY, JSON.stringify(session)); navigate('#/vendor'); return;
+      }
+      const u = state.users.find(x => x.email === email && x.pass === pass && x.active);
+      if (!u) return alert('بيانات غير صحيحة أو الحساب متوقف');
+      session = u; localStorage.setItem(SESSION_KEY, JSON.stringify(session)); navigate(u.role === 'admin' ? '#/admin' : '#/vendor');
+    }
+    function logout() { session = null; localStorage.removeItem(SESSION_KEY); navigate('#/shop'); }
+    function renderShop() {
+      const q = (document.getElementById('searchInput').value || '').toLowerCase(), cat = document.getElementById('catFilter').value;
+      const active = new Set(state.users.filter(u => u.active).map(u => u.id));
+      const list = state.products.filter(p => active.has(p.vendorId) && (cat === 'all' || p.category === cat) && (!q || p.title.toLowerCase().includes(q)));
+      document.getElementById('shopGrid').innerHTML = list.map(p => `<div class="card"><img class="prod-img" src="${p.photo}" /><strong>${p.title}</strong><small>${p.vendorName}</small><div class="row" style="justify-content:space-between"><b>${fmtIQD(p.price)}</b><button class="btn btn-gold btn-sm" onclick="addToCart('${p.id}')">أضف للسلة</button></div></div>`).join('');
+    }
+    function addToCart(id) {
+      const p = state.products.find(x => x.id === id); if (!p) return;
+      const ex = state.cart.find(i => i.id === id); if (ex) ex.qty++; else state.cart.push({ ...p, qty: 1 });
+      syncAbandonedCart(); saveState(); renderCart(); toggleCart(true);
+    }
+    function syncAbandonedCart() {
+      state.abandonedCart = state.cart.length ? { customerName: custName.value.trim() || 'زائر', phone: custPhone.value.trim() || '—', total: state.cart.reduce((s,i)=>s+i.price*i.qty,0) } : null;
+      saveState();
+    }
+    function toggleCart(o) { document.getElementById('cartDrawer').classList.toggle('open', o); }
+    function renderCart() {
+      cartCount.textContent = state.cart.reduce((s,i)=>s+i.qty,0);
+      cartTotal.textContent = fmtIQD(state.cart.reduce((s,i)=>s+i.price*i.qty,0));
+      cartItems.innerHTML = state.cart.map(i => `<div class="card" style="margin-bottom:8px;padding:10px"><strong>${i.title}</strong><small>${i.qty} × ${fmtIQD(i.price)}</small></div>`).join('');
+    }
+    function checkoutOrder() {
+      if (!state.cart.length || !custName.value.trim() || !custPhone.value.trim()) return alert('أكمل البيانات');
+      state.cart.forEach(i => state.orders.unshift({ id:'o_'+Date.now(), customerName:custName.value, phone:custPhone.value, governorate:custGov.value, vendorId:i.vendorId, vendorName:i.vendorName, total:i.price*i.qty, status:'قيد المعالجة' }));
+      state.cart = []; state.abandonedCart = null; saveState(); renderCart(); toggleCart(false); alert('تم إرسال الطلب');
+    }
+    function handlePhotoUpload(e) {
+      const f = e.target.files?.[0]; if (!f) return;
+      const r = new FileReader(); r.onload = () => { const img = new Image(); img.onload = () => { const c = document.createElement('canvas'); const s = Math.min(1, 700/img.width); c.width = img.width*s; c.height = img.height*s; c.getContext('2d').drawImage(img,0,0,c.width,c.height); prodPhotoUrl.value = c.toDataURL('image/jpeg',0.72); }; img.src = r.result; }; r.readAsDataURL(f);
+    }
+    function saveProduct() {
+      const title = prodTitle.value.trim(), price = Number(prodPrice.value), cat = prodCat.value, photo = prodPhotoUrl.value.trim(), id = editProdId.value;
+      if (!title || !price) return alert('أدخل الاسم والسعر');
+      if (id) { const p = state.products.find(x=>x.id===id); if (p) { p.title=title; p.price=price; p.category=cat; if(photo)p.photo=photo; } }
+      else state.products.unshift({ id:'p_'+Date.now(), vendorId:session.id, vendorName:session.storeName, title, price, category:cat, photo:photo||'https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=600&q=70' });
+      saveState(); resetProductForm(); renderVendor();
+    }
+    function resetProductForm() { editProdId.value=''; prodTitle.value=''; prodPrice.value=''; prodPhotoUrl.value=''; }
+    function editProduct(id) { const p = state.products.find(x=>x.id===id); if (!p) return; editProdId.value=p.id; prodTitle.value=p.title; prodPrice.value=p.price; prodCat.value=p.category; prodPhotoUrl.value=p.photo; }
+    function quickPrice(id, v) { const p = state.products.find(x=>x.id===id); if (p) { p.price = Number(v)||p.price; saveState(); } }
+    function deleteProduct(id) { state.products = state.products.filter(x=>x.id!==id); saveState(); renderVendor(); }
+    function updateOrderStatus(id, st) { const o = state.orders.find(x=>x.id===id); if (o) { o.status = st; saveState(); renderVendor(); } }
+    function renderVendor() {
+      vendorNameLabel.textContent = session.storeName;
+      const mp = session.role==='admin' ? state.products : state.products.filter(p=>p.vendorId===session.id);
+      vendorProductsBody.innerHTML = mp.map(p=>`<tr><td>${p.title}</td><td>${p.category}</td><td><input type="number" style="width:110px" value="${p.price}" onchange="quickPrice('${p.id}',this.value)" /></td><td><button class="btn btn-sm" onclick="editProduct('${p.id}')">تعديل</button> <button class="btn btn-danger btn-sm" onclick="deleteProduct('${p.id}')">حذف</button></td></tr>`).join('');
+      const mo = session.role==='admin' ? state.orders : state.orders.filter(o=>o.vendorId===session.id);
+      vendorOrdersBody.innerHTML = mo.map(o=>`<tr><td>${o.customerName}</td><td>${o.phone}</td><td>${o.governorate}</td><td>${fmtIQD(o.total)}</td><td><span class="badge ${o.status==='مكتمل'?'b-done':'b-pending'}">${o.status}</span></td><td><select onchange="updateOrderStatus('${o.id}',this.value)"><option ${o.status==='قيد المعالجة'?'selected':''}>قيد المعالجة</option><option ${o.status==='مكتمل'?'selected':''}>مكتمل</option><option ${o.status==='ملغي'?'selected':''}>ملغي</option></select></td></tr>`).join('');
+    }
+    function renderAdmin() {
+      const done = state.orders.filter(o=>o.status==='مكتمل'), pend = state.orders.filter(o=>o.status==='قيد المعالجة'), ab = state.abandonedCart ? 1 : 0;
+      const rate = (done.length+pend.length+ab) ? Math.round((done.length/(done.length+pend.length+ab))*100) : 0;
+      adminStats.innerHTML = `<div class="stat"><div class="val">${fmtIQD(done.reduce((s,o)=>s+o.total,0))}</div><div class="lbl">مبيعات مكتملة</div></div><div class="stat"><div class="val">${done.length}</div><div class="lbl">مكتملة</div></div><div class="stat"><div class="val">${ab}</div><div class="lbl">سلات متروكة</div></div><div class="stat"><div class="val">${rate}%</div><div class="lbl">نسبة الإكمال</div></div>`;
+      const base = location.href.split('#')[0];
+      linkShop.textContent = base+'#/shop'; linkVendor.textContent = base+'#/vendor'; linkAdmin.textContent = base+'#/admin';
+      adminVendorsBody.innerHTML = state.users.filter(u=>u.role==='vendor').map(v=>{
+        const vo = state.orders.filter(o=>o.vendorId===v.id), vd = vo.filter(o=>o.status==='مكتمل').length, vp = vo.filter(o=>o.status==='قيد المعالجة').length;
+        return `<tr><td>${v.storeName}</td><td>${v.email}</td><td>${vd}</td><td>${vp}</td><td>${vo.length?Math.round(vd/vo.length*100):0}%</td><td><button class="btn btn-sm ${v.active?'btn-danger':'btn-gold'}" onclick="toggleVendor('${v.id}')">${v.active?'إيقاف':'تفعيل'}</button></td></tr>`;
+      }).join('');
+      const rows = [];
+      if (state.abandonedCart) rows.push(`<tr><td><span class="badge b-cancel">متروكة</span></td><td>${state.abandonedCart.customerName}</td><td>${state.abandonedCart.phone}</td><td>—</td><td>${fmtIQD(state.abandonedCart.total)}</td><td>غير مكتمل</td></tr>`);
+      state.orders.forEach(o=>rows.push(`<tr><td>طلب</td><td>${o.customerName}</td><td>${o.phone}</td><td>${o.vendorName}</td><td>${fmtIQD(o.total)}</td><td><span class="badge ${o.status==='مكتمل'?'b-done':'b-pending'}">${o.status}</span></td></tr>`));
+      adminOrdersBody.innerHTML = rows.join('');
+    }
+    function toggleVendor(id) { const u = state.users.find(x=>x.id===id); if(u){u.active=!u.active;saveState();renderAdmin();} }
+    function copyText(id) { navigator.clipboard?.writeText(document.getElementById(id).textContent); alert('تم النسخ'); }
+    const mBlob = new Blob([JSON.stringify({name:'بابل ماركت',start_url:'./#/shop',display:'standalone',background_color:'#0b0c10',theme_color:'#d4af37'})],{type:'application/manifest+json'});
+    const mLink = document.createElement('link'); mLink.rel='manifest'; mLink.href=URL.createObjectURL(mBlob); document.head.appendChild(mLink);
+    window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; installBanner.style.display = 'flex'; });
+    installBtn.addEventListener('click', async () => { if(!deferredPrompt) return alert('من المتصفح: إضافة إلى الشاشة الرئيسية'); deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; installBanner.style.display='none'; });
+    window.addEventListener('hashchange', renderRoute); renderRoute();
+  </script>
+</body>
+</html>
